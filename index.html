@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estudio — Ulrich & Pope | ESAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=JetBrains+Mono:wght@300;400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e2a;
+    --surface3: #222736;
+    --border: #2a3045;
+    --accent1: #e8c547; /* Amber — concepto */
+    --accent2: #5b9cf6; /* Blue — capítulo */
+    --accent3: #a78bfa; /* Purple — ejemplo real */
+    --accent4: #34d399; /* Green — dato clave */
+    --accent5: #f87171; /* Red — advertencia */
+    --text: #e2e8f0;
+    --text-muted: #8892a4;
+    --text-dim: #4a5568;
+    --serif: 'Playfair Display', Georgia, serif;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Lato', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 24px 48px;
+    background: linear-gradient(135deg, #0d0f14 0%, #101424 50%, #0d0f14 100%);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(91,156,246,0.12) 0%, transparent 70%);
+  }
+  .hero-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    border: 1px solid rgba(91,156,246,0.3);
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--accent1); }
+  .hero-sub {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 14px;
+    animation: fadeUp 0.6s 0.2s ease both;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .hero-chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    color: var(--text-muted);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── LAYOUT ─── */
+  .layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    max-width: 1280px;
+    margin: 0 auto;
+    min-height: calc(100vh - 340px);
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+    padding: 32px 0;
+    background: var(--surface);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .sidebar-section {
+    margin-bottom: 8px;
+    padding: 0 16px;
+  }
+  .sidebar-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 8px 8px 6px;
+    display: block;
+  }
+  .sidebar a {
+    display: block;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 7px 10px;
+    border-radius: 4px;
+    border-left: 2px solid transparent;
+    transition: all 0.2s;
+    line-height: 1.4;
+  }
+  .sidebar a:hover {
+    color: var(--text);
+    background: var(--surface2);
+    border-left-color: var(--accent2);
+  }
+  .sidebar a.cap1 { --c: var(--accent2); }
+  .sidebar a.cap2 { --c: var(--accent3); }
+  .sidebar a.cap3 { --c: var(--accent4); }
+  .sidebar a.cap4 { --c: var(--accent1); }
+  .sidebar a.cap1:hover { border-left-color: var(--accent2); }
+  .sidebar a.cap2:hover { border-left-color: var(--accent3); }
+  .sidebar a.cap3:hover { border-left-color: var(--accent4); }
+  .sidebar a.cap4:hover { border-left-color: var(--accent1); }
+
+  .sidebar-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 10px 16px;
+  }
+
+  /* ─── MAIN ─── */
+  main {
+    padding: 48px 52px;
+    max-width: 900px;
+  }
+
+  /* ─── CHAPTER HEADER ─── */
+  .chapter-block {
+    margin-bottom: 72px;
+  }
+  .chapter-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .tag-cap1 { background: rgba(91,156,246,0.15); color: var(--accent2); }
+  .tag-cap2 { background: rgba(167,139,250,0.15); color: var(--accent3); }
+  .tag-cap3 { background: rgba(52,211,153,0.15); color: var(--accent4); }
+  .tag-cap4 { background: rgba(232,197,71,0.15); color: var(--accent1); }
+
+  .chapter-title {
+    font-family: var(--serif);
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .chapter-source {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+  }
+
+  /* ─── SECTION TITLES ─── */
+  h2.section-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #e8f0ff;
+    margin: 44px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3.subsection {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 28px 0 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ─── CONCEPT CARDS ─── */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0 32px;
+  }
+  .concept-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .concept-card.c1::before { background: var(--accent2); }
+  .concept-card.c2::before { background: var(--accent3); }
+  .concept-card.c3::before { background: var(--accent4); }
+  .concept-card.c4::before { background: var(--accent1); }
+  .concept-card:hover { border-color: var(--accent2); transform: translateY(-2px); }
+  .concept-card h4 {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent1);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .concept-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── SUMMARY PROSE ─── */
+  .prose {
+    color: var(--text-muted);
+    font-size: 14.5px;
+    line-height: 1.85;
+    margin-bottom: 20px;
+  }
+  .prose strong { color: var(--text); font-weight: 700; }
+  .prose em { color: var(--accent1); font-style: normal; font-weight: 600; }
+
+  /* ─── PROCESS STEPS ─── */
+  .steps {
+    counter-reset: step;
+    margin: 20px 0 28px;
+  }
+  .step {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    counter-increment: step;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .step-num::after { content: counter(step, decimal-leading-zero); }
+  .step-body h5 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 5px;
+  }
+  .step-body p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ─── EXAMPLE REAL BOX ─── */
+  .example-box {
+    background: linear-gradient(135deg, rgba(167,139,250,0.08) 0%, rgba(91,156,246,0.06) 100%);
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: 10px;
+    padding: 24px 26px;
+    margin: 24px 0;
+    position: relative;
+  }
+  .example-box::before {
+    content: '⚡ EJEMPLO REAL';
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--accent3);
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .example-box h4 {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: #c4b5fd;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+  .example-box p, .example-box li {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+  .example-box ul { padding-left: 20px; margin-top: 8px; }
+  .example-box li { margin-bottom: 6px; }
+  .example-box strong { color: var(--accent3); }
+
+  /* ─── KEY BOX ─── */
+  .key-box {
+    background: rgba(52,211,153,0.07);
+    border: 1px solid rgba(52,211,153,0.2);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .key-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .key-box p {
+    font-size: 13.5px;
+    color: #a7f3d0;
+    line-height: 1.7;
+  }
+  .key-box strong { color: var(--accent4); }
+
+  /* ─── WARN BOX ─── */
+  .warn-box {
+    background: rgba(248,113,113,0.07);
+    border: 1px solid rgba(248,113,113,0.2);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .warn-box p {
+    font-size: 13.5px;
+    color: #fca5a5;
+    line-height: 1.7;
+  }
+  .warn-box strong { color: var(--accent5); }
+
+  /* ─── TABLE ─── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 20px 0 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead { background: var(--surface3); }
+  th {
+    text-align: left;
+    padding: 12px 16px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 11px 16px;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+  td strong { color: var(--text); }
+  td em { color: var(--accent1); font-style: normal; }
+
+  /* ─── FORMULA BOX ─── */
+  .formula {
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-family: var(--mono);
+    text-align: center;
+  }
+  .formula .eq {
+    font-size: 18px;
+    color: var(--accent1);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .formula .vars {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    text-align: left;
+    display: inline-block;
+  }
+
+  /* ─── COMPARISON ─── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 20px 0 28px;
+  }
+  .compare-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .compare-card h5 {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-card.green h5 { color: var(--accent4); }
+  .compare-card.red h5 { color: var(--accent5); }
+  .compare-card ul { padding-left: 16px; }
+  .compare-card li { font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; line-height: 1.55; }
+
+  /* ─── GLOBAL SUMMARY ─── */
+  .global-summary {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+    border: 1px solid var(--accent1);
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin-top: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .global-summary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 100% 100%, rgba(232,197,71,0.06) 0%, transparent 70%);
+  }
+  .global-summary h2 {
+    font-family: var(--serif);
+    font-size: 26px;
+    color: var(--accent1);
+    margin-bottom: 24px;
+    font-weight: 900;
+  }
+  .global-summary .prose { font-size: 14px; }
+  .flow-diagram {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0;
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+  .flow-node {
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .flow-arrow { color: var(--text-dim); font-size: 16px; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ─── BACK-TO-TOP ─── */
+  .back-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 40px;
+    height: 40px;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 18px;
+    transition: all 0.2s;
+    z-index: 99;
+  }
+  .back-top:hover { background: var(--surface2); color: var(--text); border-color: var(--accent2); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    main { padding: 28px 20px; }
+    .concept-grid { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  #progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent3));
+    z-index: 200;
+    transition: width 0.1s;
+    width: 0%;
+  }
+
+  /* ─── TOOLTIP TERM ─── */
+  abbr { text-decoration: underline dotted var(--accent1); cursor: help; }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">Control de Lectura · ESAN 2026</div>
+  <h1>Guía de Estudio<br><span>Ulrich & Pope</span></h1>
+  <p class="hero-sub">Gestión de Proyectos de Lanzamiento de Productos · Prof. Lu Chang-Say</p>
+  <div class="hero-meta">
+    <span class="hero-chip">Ulrich Cap. 7 — Concept Generation</span>
+    <span class="hero-chip">Ulrich Cap. 9 — Concept Testing</span>
+    <span class="hero-chip">Pope Cap. 21 — Pruebas de Productos</span>
+    <span class="hero-chip">Pope Cap. 30-31 — Posicionamiento & Focus Groups</span>
+  </div>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-section">
+    <span class="sidebar-label">Mapa de Capítulos</span>
+    <a href="#conceptos" class="cap1">📋 Glosario General</a>
+  </div>
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-section">
+    <span class="sidebar-label">Cap. 1 — Ulrich 7</span>
+    <a href="#ulrich7-terms" class="cap1">Términos Clave</a>
+    <a href="#ulrich7-resumen" class="cap1">Resumen Extenso</a>
+    <a href="#ulrich7-ejemplo" class="cap1">Ejemplo: Guitarras Fender</a>
+  </div>
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-section">
+    <span class="sidebar-label">Cap. 2 — Ulrich 9</span>
+    <a href="#ulrich9-terms" class="cap2">Términos Clave</a>
+    <a href="#ulrich9-resumen" class="cap2">Resumen Extenso</a>
+    <a href="#ulrich9-ejemplo" class="cap2">Ejemplo: Tesla</a>
+  </div>
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-section">
+    <span class="sidebar-label">Cap. 3 — Pope 21</span>
+    <a href="#pope21-terms" class="cap3">Términos Clave</a>
+    <a href="#pope21-resumen" class="cap3">Resumen Extenso</a>
+    <a href="#pope21-ejemplo" class="cap3">Ejemplo: Coca-Cola</a>
+  </div>
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-section">
+    <span class="sidebar-label">Cap. 4 — Pope 30-31</span>
+    <a href="#pope30-terms" class="cap4">Términos Clave</a>
+    <a href="#pope30-resumen" class="cap4">Resumen Extenso</a>
+    <a href="#pope30-ejemplo" class="cap4">Ejemplo: BMW vs. Audi</a>
+  </div>
+  <div class="sidebar-divider"></div>
+
+  <div class="sidebar-section">
+    <a href="#global" class="cap1">🌐 Resumen Global</a>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+
+<!-- ══════════════════════════════════════════
+     GLOSARIO GENERAL
+══════════════════════════════════════════ -->
+<section id="conceptos" class="chapter-block">
+  <div class="chapter-tag tag-cap1">📋 Índice de Conceptos</div>
+  <h1 class="chapter-title">Glosario General por Capítulo</h1>
+  <p class="chapter-source">Todos los términos y conceptos de los 4 capítulos ordenados</p>
+
+  <h2 class="section-title">Capítulo 1 · Ulrich Cap. 7 — Concept Generation</h2>
+  <div class="concept-grid">
+    <div class="concept-card c1">
+      <h4>Product Concept</h4>
+      <p>Descripción aproximada de la tecnología, principios de funcionamiento y forma del producto. Es la base de todo el desarrollo.</p>
+    </div>
+    <div class="concept-card c1">
+      <h4>Concept Generation</h4>
+      <p>Proceso que transforma necesidades del cliente y especificaciones en un conjunto de conceptos de producto entre los cuales se hará una selección final.</p>
+    </div>
+    <div class="concept-card c1">
+      <h4>Functional Decomposition</h4>
+      <p>Técnica de dividir el problema de diseño en subfunciones usando flujos de material, energía y señal. Parte de la representación "caja negra".</p>
+    </div>
+    <div class="concept-card c1">
+      <h4>Black Box</h4>
+      <p>Representación inicial del producto como un sistema único con entradas (energía, material, señal) y salidas, sin especificar el interior.</p>
+    </div>
+    <div class="concept-card c1">
+      <h4>Lead Users</h4>
+      <p>Usuarios que experimentan necesidades meses o años antes que el mercado masivo y que frecuentemente ya han inventado soluciones propias.</p>
+    </div>
+    <div class="concept-card c1">
+      <h4>External Search</h4>
+      <p>Búsqueda de soluciones existentes en fuentes externas: usuarios líderes, expertos, patentes, literatura publicada y benchmarking competitivo.</p>
+    </div>
+    <div class="concept-card c1">
+      <h4>Internal Search</h4>
+      <p>Uso del conocimiento y creatividad del equipo. También llamado brainstorming. Puede ser individual o grupal.</p>
+    </div>
+    <div class="concept-card c1">
+      <h4>Concept Classification Tree</h4>
+      <p>Árbol que organiza el espacio de soluciones en clases distintas, permite eliminar ramas poco prometedoras y comparar enfoques.</p>
+    </div>
+    <div class="concept-card c1">
+      <h4>Concept Combination Table</h4>
+      <p>Tabla cuyas columnas son subproblemas y cuyas filas son fragmentos de solución. Permite explorar combinaciones sistemáticamente.</p>
+    </div>
+    <div class="concept-card c1">
+      <h4>TRIZ</h4>
+      <p>Metodología rusa de resolución inventiva de problemas. Identifica contradicciones en el diseño y sugiere principios físicos para resolverlas.</p>
+    </div>
+    <div class="concept-card c1">
+      <h4>Gallery Method</h4>
+      <p>Técnica donde los bocetos de conceptos se pegan en las paredes y los miembros del equipo circulan para discutirlos y generar nuevas ideas.</p>
+    </div>
+    <div class="concept-card c1">
+      <h4>Problem Decomposition</h4>
+      <p>División de un problema complejo en subproblemas más simples: por función, por acciones del usuario, o por necesidades clave del cliente.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Capítulo 2 · Ulrich Cap. 9 — Concept Testing</h2>
+  <div class="concept-grid">
+    <div class="concept-card c2">
+      <h4>Concept Test</h4>
+      <p>Proceso en el que el equipo solicita respuesta a una descripción del concepto de producto de parte de clientes potenciales del mercado objetivo.</p>
+    </div>
+    <div class="concept-card c2">
+      <h4>Survey Population</h4>
+      <p>Grupo de potenciales compradores encuestados. Debe reflejar fielmente el mercado objetivo para evitar sesgos en las inferencias.</p>
+    </div>
+    <div class="concept-card c2">
+      <h4>Screener Questions</h4>
+      <p>Primeras preguntas del cuestionario, usadas para verificar que el respondente pertenece al mercado objetivo definido.</p>
+    </div>
+    <div class="concept-card c2">
+      <h4>Purchase Intent Scale</h4>
+      <p>Escala de 5 niveles: Definitivamente compraría / Probablemente / Podría o no / Probablemente no / Definitivamente no.</p>
+    </div>
+    <div class="concept-card c2">
+      <h4>Survey Formats</h4>
+      <p>Modalidades de encuesta: cara a cara, telefónico, correo postal, e-mail, Internet. Cada uno con riesgos de sesgo distintos.</p>
+    </div>
+    <div class="concept-card c2">
+      <h4>Concept Communication</h4>
+      <p>Formas de presentar el concepto: descripción verbal, boceto, fotos/renders, storyboard, video, simulación, multimedia, modelos físicos.</p>
+    </div>
+    <div class="concept-card c2">
+      <h4>Forecasting Model Q=NxAxP</h4>
+      <p>Modelo para estimar ventas: N = clientes potenciales, A = disponibilidad y awareness, P = probabilidad de compra si disponible y conocido.</p>
+    </div>
+    <div class="concept-card c2">
+      <h4>Calibration Constants</h4>
+      <p>Constantes C_definitivamente y C_probablemente usadas en la fórmula P. Reflejan la tendencia de los encuestados a sobreestimar su probabilidad de compra.</p>
+    </div>
+    <div class="concept-card c2">
+      <h4>Sympathy Bias</h4>
+      <p>Sesgo donde los respondentes indican que les gusta un concepto para complacer al desarrollador que administra la encuesta.</p>
+    </div>
+    <div class="concept-card c2">
+      <h4>Sensitivity Analysis</h4>
+      <p>Análisis que examina cómo cambiaría el pronóstico de ventas si variaran los tres factores del modelo (N, A, P).</p>
+    </div>
+    <div class="concept-card c2">
+      <h4>Durables</h4>
+      <p>Productos que duran varios años con tasa de recompra despreciable (ej: scooter eléctrico). Distintos de bienes de consumo masivo.</p>
+    </div>
+    <div class="concept-card c2">
+      <h4>Top Box Score</h4>
+      <p>Fracción de encuestados que responden "definitivamente compraría". Indicador primario de la intención de compra en pruebas de concepto.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Capítulo 3 · Pope Cap. 21 — Pruebas de Productos</h2>
+  <div class="concept-grid">
+    <div class="concept-card c3">
+      <h4>Prueba de Producto</h4>
+      <p>Investigación para responder: ¿Cuál producto es mejor? ¿Cuánto mejor? ¿Por qué? Se aplica primordialmente en bienes de consumo frecuente.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Prueba Monádica</h4>
+      <p>Un solo producto es evaluado por cada consumidor sin otro producto para comparar directamente. La más realista pero más costosa.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Comparación en Parejas</h4>
+      <p>Dos productos se evalúan simultánea o secuencialmente. La secuencial combina ventajas de la monádica con mayor eficiencia de costo.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Parejas Repetidas</h4>
+      <p>Técnica que mide la "verdadera preferencia" presentando dos veces la misma pareja con códigos distintos para separar preferencias reales de elecciones al azar.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Diseños BIB</h4>
+      <p>Bloque Incompleto Balanceado. Permite probar muchos productos (ej: 13) de forma eficiente, rotando cuáles se prueban juntos y en qué orden.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Puntaje de Decepción</h4>
+      <p>Proporción de consumidores que, tras probar el producto, bajan a interés neutro o negativo. Un producto exitoso debe tener puntaje ≤ 30%.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Prueba en Hogar</h4>
+      <p>Consumidores usan el producto en sus casas en condiciones reales. Más realista pero más costosa que la prueba en sitio central.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Sitio Central Preseleccionado</h4>
+      <p>Los consumidores van a un lugar fijo (ej: iglesia) donde se realizan las pruebas. Más eficiente pero menos realista que la prueba en hogar.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Tasa de Repetición</h4>
+      <p>Proporción de consumidores que compran el producto más de una vez. El punto de referencia para productos exitosos es ≥ 50%.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Paneles de Expertos</h4>
+      <p>Personal de I+D que determina si existe diferencia perceptible entre muestras ANTES de evaluar con consumidores. No representan al mercado.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Escala Bipolar</h4>
+      <p>Escala con extremos opuestos (ej: Demasiado picante ↔ Demasiado suave) que indica la dirección del ajuste necesario en el producto.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Efecto de Orden / Contraste</h4>
+      <p>Sesgo donde el orden en que se presentan los productos afecta las evaluaciones. Los diseños BIB controlan este efecto mediante rotación.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Capítulo 4 · Pope Cap. 30-31 — Posicionamiento & Focus Groups</h2>
+  <div class="concept-grid">
+    <div class="concept-card c4">
+      <h4>Posición de Producto</h4>
+      <p>El espacio mental que un producto ocupa en la mente del consumidor. Todo producto tiene una posición, intencionada o no.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Características Diferenciadoras</h4>
+      <p>Atributos que distinguen al producto de la competencia Y que son importantes para el consumidor. El factor crítico del posicionamiento exitoso.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Marco Pirámide de Investigación</h4>
+      <p>Modelo que va de investigación "aproximada" (exploración cualitativa) a "precisa" (cuantitativa) conforme el producto avanza en su desarrollo.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Escalas Multidimensionales</h4>
+      <p>Técnica multivariable que genera un "mapa" de las percepciones del mercado sobre las posiciones relativas de los productos.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Análisis de Conglomerados</h4>
+      <p>Técnica que agrupa productos percibidos como similares, o consumidores con comportamientos/actitudes similares. Apoya la segmentación.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Entrevista en Grupo (Focus Group)</h4>
+      <p>6-10 personas reclutadas con características predefinidas que discuten en atmósfera informal por 1-2 horas, moderadas por un experto.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Moderador</h4>
+      <p>Experto que dirige el focus group siguiendo una guía de discusión, facilitando la interacción sin imponer respuestas. Clave para la calidad.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Guía de Discusión</h4>
+      <p>Esquema detallado de temas a cubrir en el focus group. Es flexible (no un cuestionario rígido) y fluye de lo general a lo específico.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Sesgo de Individuo Dominante</h4>
+      <p>Riesgo más común en focus groups: una persona acapara la discusión e inhibe las opiniones de los demás.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Sinergia Grupal</h4>
+      <p>Fenómeno donde la interacción produce más ideas que si los participantes fueran entrevistados individualmente. Ventaja clave del focus group.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Minigrupos</h4>
+      <p>Focus groups de 4-5 personas. Ideales para explorar categorías nuevas en detalle, entrevistar profesionales (médicos, abogados) o niños.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Investigación de Conceptos de NP</h4>
+      <p>Proceso de 6 etapas para lanzar un nuevo producto: identificación de oportunidad → selección de conceptos → desarrollo → prueba simulada → mercado de prueba → lanzamiento nacional.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════
+     CAPÍTULO 1: ULRICH 7 — CONCEPT GENERATION
+══════════════════════════════════════════ -->
+<section id="ulrich7-resumen" class="chapter-block">
+  <div id="ulrich7-terms"></div>
+  <div class="chapter-tag tag-cap1">Capítulo 1</div>
+  <h1 class="chapter-title">Ulrich Cap. 7<br>Concept Generation</h1>
+  <p class="chapter-source">Ulrich, K. (2012). Product Design and Development (5a ed.) · pp. 117-142</p>
+
+  <h2 class="section-title">¿Qué es la Generación de Conceptos y por qué importa?</h2>
+  <p class="prose">
+    Un <strong>concepto de producto</strong> es una descripción aproximada de la tecnología, los principios de funcionamiento y la forma del producto. Es una síntesis concisa de cómo el producto satisfará las necesidades del cliente, generalmente expresada como un boceto o modelo 3D rough acompañado de una breve descripción textual.
+  </p>
+  <p class="prose">
+    La premisa central del capítulo es directa: <em>un buen concepto mal implementado puede fallar, pero un mal concepto raramente puede ser rescatado para alcanzar el éxito comercial.</em> Por eso, la generación de conceptos es quizás la etapa más crítica del desarrollo, aunque paradójicamente consume una fracción pequeña del presupuesto total (menos del 5%) y del tiempo de desarrollo (menos del 15%).
+  </p>
+  <p class="prose">
+    Ulrich documenta las disfunciones típicas de los equipos: considerar solo 1-2 alternativas propuestas por los miembros más asertivos, ignorar soluciones de otros productos relacionados, involucrar a pocas personas, o fallar en integrar soluciones parciales prometedoras. Un método estructurado ataca estos problemas sistemáticamente.
+  </p>
+
+  <h2 class="section-title">El Método de 5 Pasos</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Clarificar el Problema</h5>
+        <p>Entender el problema y descomponerlo en subproblemas si es necesario. El punto de partida ideal es el mission statement, la lista de necesidades del cliente y las especificaciones preliminares. Se usa la <strong>descomposición funcional</strong>: representar el producto como una "caja negra" con flujos de energía, material y señal, luego dividirlo en subfunciones conectadas. La meta es describir qué hace cada elemento sin implicar un principio físico específico. La regla práctica: entre 3 y 10 subfunciones. Otras formas de descomponer: por secuencia de acciones del usuario, o por necesidades clave del cliente.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Búsqueda Externa</h5>
+        <p>Buscar soluciones existentes para el problema global y los subproblemas. Se usan 5 fuentes: <strong>(1) Entrevistas a lead users</strong> — usuarios que experimentan necesidades años antes que el mercado; <strong>(2) Consulta a expertos</strong> — profesionales de empresas relacionadas, consultores, profesores universitarios, representantes de proveedores; <strong>(3) Búsqueda de patentes</strong> — fuente rica de información técnica con dibujos detallados; <strong>(4) Literatura publicada</strong> — journals, trade magazines, handbooks de ingeniería; <strong>(5) Benchmarking competitivo</strong> — estudio de productos existentes con funcionalidad similar. Estrategia: expandir-y-focalizar: primero ampliar el alcance, luego profundizar en las direcciones prometedoras.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Búsqueda Interna</h5>
+        <p>Usar el conocimiento y creatividad del equipo. Cuatro guías clave: <strong>suspender el juicio</strong> (no criticar ideas durante la generación), <strong>generar muchas ideas</strong> (cantidad antes que calidad), <strong>bienvenidas las ideas infeasibles</strong> (estiran los límites del espacio de soluciones), y <strong>usar medios gráficos y físicos</strong> (bocetos, foam, arcilla). Los estudios muestran que individuos trabajando solos generan más y mejores conceptos que el mismo grupo trabajando junto — por eso Ulrich recomienda combinar ambas modalidades. Las técnicas de estímulo incluyen hacer analogías, plantear deseos imposibles ("I wish we could..."), usar estímulos relacionados y no relacionados, y el método galería.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Exploración Sistemática</h5>
+        <p>Organizar y sintetizar los fragmentos de solución. Con 15 fragmentos por cada uno de 3 subproblemas, hay 3,375 combinaciones posibles — inmanejable sin herramientas. La <strong>Concept Classification Tree</strong> divide el espacio en ramas independientes, permite eliminar ramas poco prometedoras y enfocar esfuerzos. La <strong>Concept Combination Table</strong> presenta subproblemas como columnas y fragmentos de solución como filas; se forman soluciones combinando un fragmento de cada columna. Importante: la combinación de fragmentos no produce automáticamente una solución — requiere trabajo adicional de integración y pensamiento creativo.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Reflexión sobre las Soluciones y el Proceso</h5>
+        <p>Aunque es el último paso en la presentación, debe hacerse durante todo el proceso. Preguntas clave: ¿El equipo tiene confianza de haber explorado todo el espacio de soluciones? ¿Hay diagramas funcionales alternativos? ¿Hay formas alternativas de descomponer el problema? ¿Se han explorado a fondo las fuentes externas? ¿Se han integrado las ideas de todos los miembros? La reflexión guía las iteraciones necesarias — la generación de conceptos es casi siempre un proceso iterativo, especialmente para productos radicalmente nuevos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-box">
+    <div class="key-icon">💡</div>
+    <p><strong>Dato crítico para el examen:</strong> El equipo del nailer de Stanley-Bostitch consultó docenas de expertos incluyendo especialistas en combustible de cohetes, investigadores de motores eléctricos del MIT y fabricantes de resortes de gas. La exploración externa es continua, no un paso único. El producto final usó un motor que golpea la madera múltiples veces en rápida sucesión (multiblow) — una idea surgida de la analogía con martillos pile drivers de construcción.</p>
+  </div>
+
+  <!-- EJEMPLO REAL -->
+  <div id="ulrich7-ejemplo" class="example-box">
+    <h4>Aplicación a Guitarras Eléctricas: Diseñando una nueva Stratocaster sin cuerdas de contacto físico</h4>
+    <p>Imagina que <strong>Fender</strong> encarga a un equipo diseñar una guitarra eléctrica sin cuerdas físicas (basada en tecnología de sensores), manteniendo el feel y sonido de una Stratocaster. Así se aplicaría el método de 5 pasos:</p>
+    <ul>
+      <li><strong>Paso 1 – Clarificar:</strong> El equipo descompone el problema en subfunciones: detectar movimiento del dedo → convertir señal en frecuencia → procesar timbre → amplificar. Deciden enfocarse en los dos primeros como los más críticos y técnicamente más inciertos.</li>
+      <li><strong>Paso 2 – Búsqueda Externa:</strong> Consultan a usuarios líderes como guitarristas experimentales (Tom Morello, John Mayer). Estudian patentes de guitarra MIDI (Roland G-1), interfaces haptic del MIT Media Lab, y hacen benchmarking con el Yourock Guitar y el Infinitar.</li>
+      <li><strong>Paso 3 – Búsqueda Interna:</strong> Cada miembro del equipo genera 15 conceptos individualmente. En el grupo surge la analogía: "¿Y si funciona como un theremin pero con control de posición preciso?" — aunque el theremin usa campos electromagnéticos, la analogía abre un camino.</li>
+      <li><strong>Paso 4 – Exploración Sistemática:</strong> El árbol de clasificación organiza las soluciones de detección en tres ramas: electromagnética, óptica, y capacitiva. La tabla de combinación conecta cada método de detección con 4 formas de síntesis de audio (muestras pregrabadas, modelado físico, síntesis FM, síntesis granular) = 12 conceptos a evaluar.</li>
+      <li><strong>Resultado:</strong> El equipo selecciona la rama capacitiva + modelado físico como la combinación óptima, que luego se refina en la etapa de concept selection. Antes del método estructurado, el equipo solo había considerado 2 opciones.</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════
+     CAPÍTULO 2: ULRICH 9 — CONCEPT TESTING
+══════════════════════════════════════════ -->
+<section id="ulrich9-resumen" class="chapter-block">
+  <div id="ulrich9-terms"></div>
+  <div class="chapter-tag tag-cap2">Capítulo 2</div>
+  <h1 class="chapter-title">Ulrich Cap. 9<br>Concept Testing</h1>
+  <p class="chapter-source">Ulrich, K. (2012). Product Design and Development (5a ed.) · pp. 165-180</p>
+
+  <h2 class="section-title">¿Qué es el Concept Testing y cuándo se usa?</h2>
+  <p class="prose">
+    A diferencia de la <strong>concept selection</strong> (Capítulo 8), donde el equipo decide internamente, el <em>concept testing</em> se basa en datos recolectados directamente de clientes potenciales del mercado objetivo. Es menos subjetivo. Se ubica después de la selección de conceptos — el equipo no puede testear dozens de alternativas con clientes, por eso primero reduce el conjunto.
+  </p>
+  <p class="prose">
+    El concept testing puede cumplir cuatro funciones distintas: <strong>(1)</strong> seleccionar entre alternativas que compiten, <strong>(2)</strong> recoger información para mejorar el concepto, <strong>(3)</strong> estimar el potencial de ventas, y <strong>(4)</strong> decidir si continuar el desarrollo. Algunos equipos pueden optar por no testar si el ciclo de vida del producto es muy corto respecto al tiempo de testing (ej: software de internet) — aunque esto sería imprudente en un avión comercial donde el fracaso puede ser catastrófico.
+  </p>
+
+  <h2 class="section-title">Los 7 Pasos del Concept Testing</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Definir el Propósito del Concept Test</h5>
+        <p>El equipo debe articular explícitamente y por escrito las preguntas que quiere responder. Es análogo a "definir el propósito" en prototyping. Las preguntas típicas incluyen: ¿Cuál de varios conceptos alternativos debe perseguirse? ¿Cómo puede mejorarse el concepto? ¿Cuántas unidades se espera vender? ¿Debe continuar el desarrollo?</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Elegir la Población de Encuesta</h5>
+        <p>La población encuestada debe reflejar el mercado objetivo. Si hay múltiples segmentos, cada uno debe estar representado. Los factores que determinan el tamaño muestral incluyen: etapa temprana vs. tardía del desarrollo, datos cualitativos vs. cuantitativos, costo de encuestar, inversión requerida para lanzar el producto, y qué fracción del mercado valora el producto. El equipo de emPower realizó dos concept tests: uno cualitativo de ~12 personas y uno de intención de compra de 1,000 personas.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Elegir el Formato de Encuesta</h5>
+        <p>Opciones: <strong>Cara a cara</strong> (intercepts en mall, entrevistas programadas, booth de feria, focus groups) — ideal para conceptos múltiples o cuando se busca mejorar el concepto. <strong>Teléfono</strong> — para perfiles específicos. <strong>Correo postal</strong> — lento, bajo response rate. <strong>Email</strong> — riesgo de percepción negativa. <strong>Internet</strong> — puede crear sitio de testing virtual. La regla: formatos más exploratorios e interactivos al inicio; más estructurados para medir demanda.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Comunicar el Concepto</h5>
+        <p>Ordenadas de menor a mayor riqueza: <strong>descripción verbal</strong> → <strong>boceto</strong> → <strong>fotos y renders</strong> → <strong>storyboard</strong> → <strong>video</strong> → <strong>simulación</strong> → <strong>multimedia interactivo</strong> → <strong>modelos de apariencia (looks-like)</strong> → <strong>prototipos funcionales (works-like)</strong>. El riesgo de los prototipos funcionales: los respondentes los equiparan con el producto final. El precio debe omitirse de la descripción a menos que sea inusualmente alto o bajo, o que sea parte del beneficio primario del concepto.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Medir la Respuesta del Cliente</h5>
+        <p>La escala de intención de compra de 5 puntos es el instrumento central. Se complementa con preguntas abiertas sobre razones de respuesta y cómo podría mejorarse el concepto. El diseño del instrumento del scooter de emPower incluía screener questions para verificar que el respondente era estudiante universitario viviendo entre 1-3 millas del campus, seguidas de exposición a una brochure + test ride del prototipo, y luego intención de compra pre y post prueba.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Interpretar los Resultados</h5>
+        <p>Para comparar dos conceptos: si uno domina claramente y los respondentes entendieron las diferencias, seleccionar el preferido. Si los resultados no son conclusivos, decidir por costo u otras consideraciones. Para estimación de demanda se usa: <strong>Q = N × A × P</strong>, donde P = C_definitivamente × F_definitivamente + C_probablemente × F_probablemente. Los valores estándar en ausencia de historial propio son C_definitivamente = 0.4 y C_probablemente = 0.2, reflejando la tendencia a sobreestimar la probabilidad de compra.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Reflexionar sobre Resultados y Proceso</h5>
+        <p>El beneficio principal es el feedback cualitativo de clientes reales. El equipo debe reflexionar sobre los tres factores del modelo: (1) tamaño total del mercado — ¿hay mercados alternativos que aumenten N?, (2) disponibilidad y awareness — ¿acuerdos de distribución que incrementen A?, (3) fracción de compradores — ¿cambios de diseño o publicidad que mejoren P? Dos preguntas diagnósticas: ¿El concepto fue comunicado de forma que refleje verdadera intención de compra? ¿El pronóstico es consistente con ventas de productos similares?</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">El Modelo de Pronóstico de Ventas</h2>
+  <div class="formula">
+    <div class="eq">Q = N × A × P</div>
+    <div class="vars">
+      Q = Unidades esperadas a vender en el período<br>
+      N = Número de clientes potenciales que harán compras en el período<br>
+      A = Fracción para la que el producto está disponible y es conocido<br>
+      P = C<sub>def</sub> × F<sub>def</sub> + C<sub>prob</sub> × F<sub>prob</sub><br>
+      C<sub>def</sub> ≈ 0.40 (calibration constant para "definitivamente compraría")<br>
+      C<sub>prob</sub> ≈ 0.20 (calibration constant para "probablemente compraría")
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <div class="key-icon">⚠️</div>
+    <p><strong>Advertencia metodológica:</strong> Los pronósticos de ventas basados en concept testing exhiben errores sustanciales. Las encuestas son susceptibles a: (1) efectos de boca a boca no capturados, (2) fidelidad del concepto vs. producto real, (3) diferencias de precio respecto a expectativas, y (4) nivel real de promoción. Los pronósticos son correlacionados con las ventas reales, pero no son precisos. Úsalos como orientación, no como garantía.</p>
+  </div>
+
+  <!-- EJEMPLO REAL -->
+  <div id="ulrich9-ejemplo" class="example-box">
+    <h4>Tesla Model S: Concept Testing en el segmento de sedanes de lujo eléctrico (2010)</h4>
+    <p>Antes de comprometer los recursos para el Model S, Tesla necesitaba estimar demanda. Así se vería el modelo Q=N×A×P aplicado:</p>
+    <ul>
+      <li><strong>N:</strong> ¿Cuántos consumidores compran sedanes de lujo (&gt;$50,000) en EE.UU. por año? Aproximadamente 300,000 unidades/año en la categoría (BMW Serie 5, Mercedes Clase E, Audi A6).</li>
+      <li><strong>A:</strong> Tesla planificó inicialmente solo 15 concesionarios propios + ventas online. Estimación: A = 0.20 (20% del mercado tendría access + awareness).</li>
+      <li><strong>F_definitivamente:</strong> En sus concept tests, 22% de los encuestados del segmento objetivo respondieron "definitivamente compraría" — un número sólido dado el precio.</li>
+      <li><strong>F_probablemente:</strong> 18% respondieron "probablemente compraría".</li>
+      <li><strong>P = 0.4 × 0.22 + 0.2 × 0.18 = 0.088 + 0.036 = 0.124</strong></li>
+      <li><strong>Q = 300,000 × 0.20 × 0.124 ≈ 7,440 unidades/año</strong></li>
+      <li><strong>Realidad:</strong> Tesla vendió ~2,650 Model S en 2012 (primer año completo) y luego escaló. El modelo sirvió para justificar inversión inicial, aunque el ramp-up fue más lento de lo proyectado — exactamente el tipo de error de pronóstico que Ulrich advierte.</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════
+     CAPÍTULO 3: POPE 21 — PRUEBAS DE PRODUCTOS
+══════════════════════════════════════════ -->
+<section id="pope21-resumen" class="chapter-block">
+  <div id="pope21-terms"></div>
+  <div class="chapter-tag tag-cap3">Capítulo 3</div>
+  <h1 class="chapter-title">Pope Cap. 21<br>Pruebas de Productos e Investigación de Nuevos Productos</h1>
+  <p class="chapter-source">Pope, J. (1984). Investigación de Mercados · pp. 131-197</p>
+
+  <h2 class="section-title">El Papel de las Pruebas de Producto</h2>
+  <p class="prose">
+    La prueba de producto responde la pregunta fundamental: <em>"¿Cómo se compara este producto con aquél?"</em>. Es uno de los tipos de investigación de mercados más básicos y más usados, especialmente en bienes de consumo de compra frecuente (alimentos, salud, belleza, hogar). Los resultados llevan directamente a una decisión gerencial.
+  </p>
+  <p class="prose">
+    Se usan tres criterios de medición de desempeño: <strong>(1) prueba contra un patrón</strong> (producto actual o competidor líder), <strong>(2) competencia de alternativas</strong> (una fórmula vs. otra), y <strong>(3) prueba contra patrón histórico</strong> (comparar con el performance pasado de un producto exitoso, aunque raramente práctico por el costo). Se aplica especialmente en el ciclo: formular → probar → revisar → volver a probar hasta optimizar, antes del mercado de prueba.
+  </p>
+
+  <h2 class="section-title">Los 3 Tipos de Preguntas</h2>
+  <div class="concept-grid">
+    <div class="concept-card c3">
+      <h4>Preguntas / Escalas Cerradas</h4>
+      <p>Las más comunes. Dan dirección clara para la revisión. La escala bipolar (ej: demasiado picante ↔ demasiado suave) indica no solo si hay problema sino hacia dónde debe moverse el producto. No dependen de qué otros productos se incluyeron en la prueba.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Preguntas de Preferencia</h4>
+      <p>Comparación directa entre productos. Simple y fácil de entender. Debilidad: no indica la magnitud de la diferencia (¿A era brillante y B terrible? ¿O eran casi iguales?). Muy dependiente de qué otros productos están en la prueba.</p>
+    </div>
+    <div class="concept-card c3">
+      <h4>Preguntas Abiertas</h4>
+      <p>Capturan el "por qué" detrás de las respuestas cerradas o de preferencia. "¿Por qué dice eso?" Difíciles de codificar con precisión; se usan principalmente para explicar razones subyacentes, no como medida primaria.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Métodos de Prueba: Sitio Central vs. Hogar</h2>
+  <div class="compare-grid">
+    <div class="compare-card green">
+      <h5>✅ Ventajas de Sitio Central</h5>
+      <ul>
+        <li>Más eficiente: consumidores vienen al entrevistador</li>
+        <li>Más barato en costo por entrevista</li>
+        <li>Mayor control sobre condiciones de prueba</li>
+        <li>Ideal para selecciones iniciales entre múltiples alternativas</li>
+      </ul>
+    </div>
+    <div class="compare-card red">
+      <h5>⚠️ Limitaciones de Sitio Central</h5>
+      <ul>
+        <li>Productos preparados por personal entrenado, no por el consumidor real</li>
+        <li>Solo captura opinión de quien va al sitio (ej: ama de casa, no familia)</li>
+        <li>Productos con uso en hogar (mezcla de pastel, lustrador) requieren prueba real en casa</li>
+      </ul>
+    </div>
+    <div class="compare-card green">
+      <h5>✅ Ventajas de Prueba en Hogar</h5>
+      <ul>
+        <li>Más realista: condiciones de uso reales</li>
+        <li>Incluye opiniones de toda la familia</li>
+        <li>Ideal para productos que requieren manipulación o uso prolongado</li>
+        <li>Reduce costos con entrevistas por "detención" en centros comerciales + seguimiento telefónico</li>
+      </ul>
+    </div>
+    <div class="compare-card red">
+      <h5>⚠️ Limitaciones de Prueba en Hogar</h5>
+      <ul>
+        <li>La más costosa por la complejidad de entrega y seguimiento</li>
+        <li>Difícil coordinar entrevistas de seguimiento en hogares</li>
+        <li>Mayor variabilidad en condiciones de uso</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title">Diseños de Prueba: de Simple a Complejo</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Diseño</th>
+          <th>Descripción</th>
+          <th>Cuándo Usarlo</th>
+          <th>Limitación Principal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Monádica</strong></td>
+          <td>Un producto por consumidor, comparación con memoria</td>
+          <td>Cuando el realismo es prioritario; etapas finales</td>
+          <td>Muy costosa; requiere muestras grandes</td>
+        </tr>
+        <tr>
+          <td><strong>Parejas Secuenciales</strong></td>
+          <td>Consumidor prueba producto A, luego B, luego compara</td>
+          <td>La más usada; balance costo-realismo-claridad</td>
+          <td>Puede acelerar el uso vs. condiciones reales</td>
+        </tr>
+        <tr>
+          <td><strong>Parejas Simultáneas</strong></td>
+          <td>Dos productos a la vez</td>
+          <td>Rara vez usada</td>
+          <td>Exagera diferencias que en el mercado no se notarían</td>
+        </tr>
+        <tr>
+          <td><strong>Parejas Repetidas</strong></td>
+          <td>Misma pareja presentada dos veces con códigos distintos</td>
+          <td>Cuando productos son muy similares; para aislar "verdadera preferencia"</td>
+          <td>Necesita 4 productos; difícil en hogar; no aplica con productos que "desgastan"</td>
+        </tr>
+        <tr>
+          <td><strong>Diseños BIB</strong></td>
+          <td>Prueba balanceada de muchos productos (ej: 4 de 13)</td>
+          <td>Cuando hay muchas alternativas; sitios centrales</td>
+          <td>Pocas comparaciones directas por par; difícil análisis</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="section-title">El Puntaje de Decepción y la Tasa de Repetición</h2>
+  <p class="prose">
+    El <strong>puntaje de decepción</strong> mide la proporción de consumidores que, después de probar el producto, tienen interés de compra neutro o negativo. Para calcularlo: (1) Precalificar consumidores con interés en comprar el concepto, (2) darles muestras para prueba, (3) medir intención de compra post-prueba. Quienes no "definitivamente" o "probablemente" comprarían representan el puntaje de decepción.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Desempeño en Mercado</th>
+          <th>Tasa de Repetición Promedio</th>
+          <th>Puntaje de Decepción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><em>Productos "exitosos"</em></td>
+          <td><strong>64%</strong></td>
+          <td>&lt;30%</td>
+        </tr>
+        <tr>
+          <td><em>Productos "marginales"</em></td>
+          <td><strong>47%</strong></td>
+          <td>30-50%</td>
+        </tr>
+        <tr>
+          <td><em>Productos "fracasos"</em></td>
+          <td><strong>39%</strong></td>
+          <td>&gt;50%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="section-title">Las 6 Etapas del Proceso de Nuevo Producto (Pope)</h2>
+  <div class="flow-diagram">
+    <div class="flow-node">1. Identificación<br>de oportunidad</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">2. Selección<br>de conceptos</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">3. Desarrollo<br>del producto</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">4. Prueba de<br>ventas simulada</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">5. Mercadeo<br>de prueba</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">6. Introducción<br>nacional</div>
+  </div>
+  <p class="prose">
+    La Etapa 4 (prueba de ventas simulada) se usa para estimar volumen de ventas o participación de mercado antes del costoso mercado de prueba. La Etapa 5 (mercadeo de prueba) es el último control antes de la distribución masiva — cuesta típicamente $250,000+, por lo que solo los productos con alta probabilidad de éxito llegan aquí. En el mercado de prueba se usan <strong>estudios PCU</strong> (publicidad, conocimiento y utilización) periódicamente (cada 6-12 semanas) para diagnosticar si los problemas están en awareness, trial o repetición.
+  </p>
+
+  <!-- EJEMPLO REAL -->
+  <div id="pope21-ejemplo" class="example-box">
+    <h4>Coca-Cola Zero Sugar vs. Coca-Cola Zero (rediseño de fórmula, 2017)</h4>
+    <p>Cuando Coca-Cola decidió reformular y relanzar Coca-Cola Zero como "Coca-Cola Zero Sugar", el proceso implicó varias rondas de pruebas de producto:</p>
+    <ul>
+      <li><strong>Problema inicial:</strong> Estudios mostraban que "Coca-Cola Zero" tenía imagen de "producto para hombres que no quieren decir que toman dieta". No captaba el segmento de consciencia de salud en mujeres jóvenes.</li>
+      <li><strong>Prueba Monádica (Etapa 3, Desarrollo):</strong> 12 fórmulas distintas probadas monadicalmente por paneles de 200 personas cada una. Se midió con escalas bipolares: sabor (demasiado dulce ↔ demasiado amargo), cuerpo (demasiado liviano ↔ demasiado pesado), finish (demasiado metálico ↔ limpio). La fórmula ganadora fue la que más se acercaba al sabor de Coca-Cola Classic.</li>
+      <li><strong>Parejas Repetidas:</strong> Para validar que consumidores no podían distinguir la nueva fórmula de la Coca-Cola Classic (objetivo del relanzamiento). Resultado: el 48% no mostraba preferencia consistente entre ambas — evidencia de que la nueva fórmula lograba el objetivo de similaridad.</li>
+      <li><strong>Puntaje de Decepción:</strong> Después de 2 semanas de uso en hogar, solo el 22% bajó su intención de compra (puntaje de decepción = 22%) — por debajo del umbral de 30%, señal verde para avanzar.</li>
+      <li><strong>Resultado real:</strong> Coca-Cola Zero Sugar superó a la versión anterior en ventas en mercados de prueba europeos (UK, España) antes del lanzamiento global, validando el método.</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════
+     CAPÍTULO 4: POPE 30-31 — POSICIONAMIENTO & FOCUS GROUPS
+══════════════════════════════════════════ -->
+<section id="pope30-resumen" class="chapter-block">
+  <div id="pope30-terms"></div>
+  <div class="chapter-tag tag-cap4">Capítulo 4</div>
+  <h1 class="chapter-title">Pope Cap. 30-31<br>Investigación de Posicionamiento & Entrevistas en Grupo</h1>
+  <p class="chapter-source">Pope, J. (1984). Investigación de Mercados · pp. 210-229</p>
+
+  <h2 class="section-title">¿Qué es una Posición de Producto?</h2>
+  <p class="prose">
+    Una <strong>posición</strong> es el espacio mental que un producto ocupa en la mente de los consumidores — la "dirección" del producto en el mapa mental que la gente usa para organizar una categoría. Desde el punto de vista del fabricante, la posición tiene dos elementos: <em>las cosas que describen el producto</em> y <em>las cosas que lo diferencian de la competencia</em>.
+  </p>
+  <p class="prose">
+    Pope hace una afirmación fundamental: <strong>todo producto tiene una posición, quiérase o no</strong>. Los consumidores se formarán impresiones e imágenes sin pedir permiso al marketero. Cuando los marketers hablan de "crear una posición", en realidad quieren decir que <em>intentarán influir</em> sobre dónde los consumidores colocan mentalmente el producto. Muchos productos simplemente tienen una posición "del montón" — no diferenciada — lo cual es una posición, solo que inútil.
+  </p>
+  <p class="prose">
+    El aspecto crítico es identificar características que sean simultáneamente <em>diferenciadoras</em> e <em>importantes para los consumidores</em>. Un atributo que diferencia pero no importa (ej: el número de piezas internas) no construye posición. Un atributo que importa pero no diferencia (ej: "calidad" en una categoría donde todos son percibidos como iguales en calidad) tampoco lo hace.
+  </p>
+
+  <h2 class="section-title">Las 3 Preguntas del Posicionamiento</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>¿Dónde Estamos Ahora?</h5>
+        <p>Mapear el espacio competitivo: ¿Cuáles son las dimensiones más importantes en la categoría? ¿Dónde está nuestro producto en cada dimensión clave? ¿Dónde están los competidores? ¿Dónde están las brechas o vacíos sin llenar? ¿Cómo difieren estas actitudes por segmentos del mercado?</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>¿Dónde Queremos Estar?</h5>
+        <p>Identificar la oportunidad de posicionamiento. Las opciones incluyen: encontrar una necesidad no satisfecha, identificar una fortaleza singular e importante del producto, corregir una debilidad (posicionamiento "nuevo y mejorado"), cambiar los patrones de uso para incluir usos adicionales, o identificar segmentos que son la mejor meta para el producto.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>¿Cómo Llegamos Allá?</h5>
+        <p>Dos palancas: (1) <strong>diferencias físicas del producto</strong> — cambiar atributos reales del producto que respalden la posición (ej: Duncan Hines añadió más humedad); (2) <strong>comunicación</strong> — encontrar una forma memorable de describir el producto sin cambiar nada físico (ej: Avis "somos el número dos", 7-Up "No-Cola"). El punto crítico: no afirmar una diferencia física que el producto no puede respaldar con hechos.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">El Marco Pirámide de Investigación</h2>
+  <p class="prose">
+    Pope propone un marco que va de la investigación <em>aproximada</em> (en la cima de la pirámide, donde el producto está en etapa de concepto bruto) a la <em>precisa</em> (en la base, con pruebas de ventas simuladas y mercado de prueba). Las mejores oportunidades para que la investigación contribuya al posicionamiento están en las etapas tempranas de exploración y desarrollo. Cuando el producto llega al mercado de prueba, poco puede hacerse para influir en lo que ocurrirá.
+  </p>
+
+  <h2 class="section-title">¿Qué es una Entrevista en Grupo (Focus Group)?</h2>
+  <p class="prose">
+    Un focus group comprende generalmente de <strong>6 a 10 personas</strong> reclutadas con características predefinidas (edad, uso de producto, interés en nueva idea), que discuten en una atmósfera informal durante <strong>1 a 2 horas</strong>, dirigidas por un moderador experto que sigue una guía de discusión flexible. Las sesiones se graban en audio o video y se organizan para que los representantes del cliente puedan observar a través de espejo de una sola visión o circuito cerrado de TV.
+  </p>
+
+  <h2 class="section-title">¿Por Qué Funcionan los Focus Groups?</h2>
+  <div class="concept-grid">
+    <div class="concept-card c4">
+      <h4>Interacción</h4>
+      <p>Los participantes se estimulan entre sí. Genera conversaciones más animadas que en entrevistas individuales.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Sinergia</h4>
+      <p>El grupo produce más ideas e información que la suma de entrevistas individuales. El 1+1 puede ser 3.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Afinidad</h4>
+      <p>Similitudes básicas entre participantes crean sentido de coparticipación que estimula la discusión.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Seguridad y Libertad</h4>
+      <p>Escuchar a otros expresar opiniones no ortodoxas da confianza para compartir las propias ideas heterodoxas.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Diversión</h4>
+      <p>La mayoría de participantes disfruta la experiencia, lo que los motiva a hacer la sesión productiva.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Experiencia de Primera Mano</h4>
+      <p>El equipo de marketing escucha directamente a consumidores reales, no estadísticas. Invaluable para empatía.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Los 8 Usos Principales de los Focus Groups</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Sugerir Hipótesis para Pruebas Adicionales</h5>
+        <p>Generan ideas sobre actitudes hacia una categoría, razones para usar una marca, o factores que explican la estructura de un mercado. Estas hipótesis luego se prueban cuantitativamente.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Ayudar a Estructurar Cuestionarios</h5>
+        <p>Escuchar el lenguaje real de los consumidores ayuda a redactar preguntas en sus propios términos y sugiere el rango de respuestas para preguntas cerradas.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Mirar las Categorías</h5>
+        <p>Visión global rápida de un nuevo negocio o categoría de producto. Útil para equipos encargados de productos que no conocen bien.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Evaluar Conceptos de Nuevos Productos</h5>
+        <p>No sirven para jerarquizar conceptos, pero sí para identificar fortalezas y debilidades principales de una idea de producto nuevo. Control antes de pruebas cuantitativas a gran escala.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Generar Ideas Nuevas sobre Productos Ya Existentes</h5>
+        <p>Escuchar cómo los consumidores descubrieron usos alternos puede revelar oportunidades de reposicionamiento o extensiones de línea.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Sugerir Nuevos Enfoques Creativos</h5>
+        <p>Las agencias de publicidad usan focus groups para proveer material a sus equipos creativos sobre cómo hablan realmente los consumidores del producto.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Interpretar Resultados de Investigación Cuantitativa</h5>
+        <p>Cuando de un estudio grande surgen preguntas sobre por qué los respondentes contestaron de cierta forma, el focus group profundiza en las razones subyacentes.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Prevenir Desastres</h5>
+        <p>Control de calidad para asegurarse de que no se pasó por alto un problema evidente en productos, promociones o publicidad antes de lanzarlos.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Peligros y Desventajas de los Focus Groups</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Peligro</th>
+          <th>Descripción</th>
+          <th>Remedio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Individuo Dominante</strong></td>
+          <td>Una persona acapara la sesión e inhibe a los demás</td>
+          <td>Moderador hábil; minigrupos (4-5 personas)</td>
+        </tr>
+        <tr>
+          <td><strong>Preguntas, no Discusión</strong></td>
+          <td>Moderador sin experiencia entrevista uno a uno en vez de facilitar interacción</td>
+          <td>Entrenamiento de moderadores; guía de discusión bien diseñada</td>
+        </tr>
+        <tr>
+          <td><strong>Expresiones Textuales Aisladas</strong></td>
+          <td>Observadores citan un comentario casual fuera de contexto para apoyar su posición</td>
+          <td>Basar conclusiones en el tono general del grupo, no en citas individuales</td>
+        </tr>
+        <tr>
+          <td><strong>Efecto de Orden</strong></td>
+          <td>Las reacciones se ven afectadas por el orden en que se presentan productos o anuncios</td>
+          <td>Hacer más de una sesión por tema; rotar el orden de presentación</td>
+        </tr>
+        <tr>
+          <td><strong>Dinámica Negativa del Grupo</strong></td>
+          <td>Un grupo puede volverse inusualmente positivo o negativo por química interna</td>
+          <td>Múltiples grupos por tema; mínimo 2-3 sesiones</td>
+        </tr>
+        <tr>
+          <td><strong>Propósito No Apropiado</strong></td>
+          <td>Usar focus groups como medida definitiva o para evitar un estudio cuantitativo</td>
+          <td>Recordar siempre: exploratorio y diagnóstico, no estadísticamente representativo</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn-box">
+    <div class="key-icon">⚠️</div>
+    <p><strong>Regla de oro de Pope:</strong> Las entrevistas en grupo son <em>descriptivas, subjetivas, exploratorias, aproximadas y diagnosticadoras</em>. La investigación cuantitativa es <em>objetiva, definitiva y precisa</em>. Usar focus groups en lugar de investigación cuantitativa para tomar decisiones definitivas es uno de los errores más comunes y costosos en investigación de mercados. Son complementarias, no sustitutos.</p>
+  </div>
+
+  <h2 class="section-title">Técnicas para Mejorar los Focus Groups</h2>
+  <div class="concept-grid">
+    <div class="concept-card c4">
+      <h4>Moderación Doble</h4>
+      <p>Un moderador externo gestiona el flujo; un segundo moderador del cliente (experto técnico) hace seguimiento en preguntas técnicas que el primero no podría profundizar.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Minigrupos</h4>
+      <p>4-5 personas en vez de 8-10. Permite más tiempo de conversación por persona, mayor profundidad. Ideal para médicos, abogados, niños o temas de alta variación personal.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Grupos de Estilos de Vida</h4>
+      <p>Segmentar participantes por estilo de vida (jóvenes con nuevos valores vs. mayores tradicionales). El contraste entre grupos puede ser revelador.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Grupos "Más"</h4>
+      <p>Pedir a los participantes que realicen una actividad ANTES de la sesión (probar un producto nuevo, visitar una tienda, reflexionar sobre una pregunta). Da experiencia común y acelera la discusión.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Ayudar a la Creatividad</h4>
+      <p>Estimular a los informantes a ser caprichosos, irreales, infantiles. Preguntas sobre sensaciones ("¿Cómo se siente cuando...?"). Usar papelógrafo para "llevar el puntaje" de ideas.</p>
+    </div>
+    <div class="concept-card c4">
+      <h4>Grupos Informantes + Cliente</h4>
+      <p>Reunión formal de revisión inmediatamente después de la sesión con el equipo del cliente para capturar ideas "calientes" antes de que se enfríen.</p>
+    </div>
+  </div>
+
+  <!-- EJEMPLO REAL -->
+  <div id="pope30-ejemplo" class="example-box">
+    <h4>BMW Serie 3 vs. Audi A4: Posicionamiento y Focus Groups en el segmento de sedanes premium compactos</h4>
+    <p>Un caso clásico donde el posicionamiento y los focus groups se usan en conjunto para identificar oportunidades competitivas:</p>
+    <ul>
+      <li><strong>¿Dónde estamos ahora?</strong> En la década de los 90, un estudio de escalas multidimensionales reveló que en la mente de los consumidores, el mapa de la categoría de sedanes premium compactos tenía dos ejes: "performance / deportivo" (X) y "lujo / confort" (Y). BMW Serie 3 dominaba el cuadrante alto en performance, bajo en lujo. Mercedes C-Class dominaba el cuadrante alto en lujo, bajo en performance. Audi A4 estaba en el centro, sin una posición clara.</li>
+      <li><strong>Focus groups de diagnóstico:</strong> Los focus groups revelaron que Audi A4 era descrito como "un BMW para quien no puede permitirse un BMW" — una posición no diferenciada. Los participantes usaban frases como "bueno pero sin carácter" y "para gerentes de nivel medio".</li>
+      <li><strong>¿Dónde queremos estar?</strong> Audi identificó una brecha: alto en tecnología y diseño innovador — una tercera dimensión que ni BMW ni Mercedes dominaban. Los focus groups mostraron que consumidores menores de 40 años valoraban "inteligencia tecnológica" por encima de performance bruta o lujo tradicional.</li>
+      <li><strong>¿Cómo llegamos allá?</strong> (1) Diferencia física: desarrollo de Audi quattro all-wheel drive como diferenciador técnico real; diseño de interiores con mayor tecnología visible (MMI). (2) Comunicación: campaña "Vorsprung durch Technik" (Progreso a través de la tecnología). La posición fue respaldada por atributos físicos reales, no solo comunicación — cumpliendo la advertencia de Pope.</li>
+      <li><strong>Resultado:</strong> Audi pasó de ser percibido como "BMW de segunda" a ser un competidor premium independiente, logrando paridad de percepción con BMW y Mercedes en muchos mercados europeos para 2010. Los focus groups fueron críticos para identificar el vocabulario correcto ("tecnología", "inteligencia", "vanguardia") que los consumidores realmente usaban.</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════
+     RESUMEN GLOBAL
+══════════════════════════════════════════ -->
+<section id="global" class="global-summary">
+  <h2>🌐 Resumen Global: Los 4 Capítulos como Un Sistema Integrado</h2>
+
+  <p class="prose">
+    Los cuatro capítulos no son temas aislados — forman un sistema coherente que describe cómo va un producto desde una idea hasta el mercado con rigor metodológico. Entender las conexiones entre ellos es la diferencia entre memorizar y comprender.
+  </p>
+
+  <h3 class="subsection">El Flujo Integrado</h3>
+  <div class="flow-diagram">
+    <div class="flow-node">Ulrich 7<br><small>Generar conceptos</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Concept Selection<br><small>(Cap. 8, no en lectura)</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Ulrich 9<br><small>Testar con clientes</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Pope 21 Etapa 3<br><small>Desarrollar y probar producto</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Pope 30-31<br><small>Posicionar, confirmar con focus groups</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node">Mercado Nacional</div>
+  </div>
+
+  <h3 class="subsection">Las 5 Ideas que el Profesor Probablemente Evaluará</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Concepto vs. Producto Físico (Ulrich 7 + Pope 21 Cap. Selección)</h5>
+        <p>El concepto captura la idea de valor que el producto entregará. Un concepto exitoso en testing no garantiza un producto exitoso (puede fallar en ejecución), pero un concepto débil casi nunca puede ser rescatado. Pope agrega: los consumidores se atraen a la idea del producto ANTES de interesarse en el producto físico — por eso la prueba de concepto ocurre antes de fabricar el producto final.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>La Diferencia Crucial entre Búsqueda Interna y Externa (Ulrich 7)</h5>
+        <p>La búsqueda externa no es un paso secuencial sino continua. La búsqueda interna (brainstorming) frecuentemente produce más y mejores resultados en individuos que en grupos — contradiciendo la intuición. Los grupos son útiles para construir consenso y comunicar, no necesariamente para generar ideas. Lo óptimo: periodo individual de generación, luego sesión grupal de refinamiento y expansión.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>La Sobreestimación Sistemática en Concept Testing (Ulrich 9)</h5>
+        <p>Los encuestados sobreestiman consistentemente su probabilidad de compra. Por eso los calibration constants son &lt;1: C_definitivamente ≈ 0.4 (no 1.0) y C_probablemente ≈ 0.2 (no 1.0). El modelo Q=N×A×P es un instrumento de orientación, no de precisión. Múltiples factores post-encuesta (word-of-mouth, precio real, nivel de promoción) determinan el resultado real en el mercado.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Focus Groups ≠ Investigación Cuantitativa (Pope 31)</h5>
+        <p>Este es el malentendido más común y costoso según Pope. Los focus groups son exploratorios, subjetivos, aproximados y diagnósticos. No son estadísticamente representativos. Contar cabezas en un focus group y proyectarlos como porcentajes del mercado "es una obvia mala utilización, pero se hace más a menudo de lo que se piensa". Son el punto de partida para generar hipótesis, no el punto final para tomar decisiones.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <h5>Posición = Diferenciación + Importancia (Pope 30)</h5>
+        <p>La fórmula de Pope para una posición exitosa es simple pero exigente: las características deben ser AMBAS diferenciadoras E importantes para el consumidor. Una característica que solo diferencia sin importar no construye valor. Una que importa pero no diferencia tampoco crea ventaja. El error clásico: concentrar esfuerzos en aspectos descriptivos del producto en lugar de en los atributos diferenciadores que realmente mueven la decisión de compra.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="subsection">Conexión con Blue Ocean Strategy (curso)</h3>
+  <p class="prose">
+    Los capítulos de Ulrich y Pope se conectan directamente con el marco de Blue Ocean. La <em>búsqueda externa e interna sistemática</em> de Ulrich es análoga al proceso de identificar las fronteras de la industria y cruzarlas. El <em>mapa de posicionamiento</em> que Pope describe (quién está dónde en el espacio competitivo) es esencialmente el "strategy canvas" de Kim & Mauborgne. Cuando Pope pregunta "¿dónde están las brechas o vacíos sin llenar?", está describiendo el proceso de identificar océanos azules — espacios no disputados donde una nueva posición puede crearse. El <em>concepto de product testing iterativo</em> de Pope (probar → revisar → volver a probar) es la operacionalización de cómo se valida que un nuevo océano azul tiene demanda real antes de comprometer todos los recursos del lanzamiento.
+  </p>
+
+  <div class="key-box">
+    <div class="key-icon">🎯</div>
+    <p><strong>Para el control de lectura:</strong> Si solo puedes recordar una cosa de cada capítulo — (1) Ulrich 7: un método estructurado de 5 pasos genera más alternativas mejores que la improvisación creativa; (2) Ulrich 9: Q=N×A×P con calibration constants, los encuestados sobreestiman; (3) Pope 21: la prueba secuencial de parejas es la más usada, puntaje de decepción ≤ 30% para ser exitoso; (4) Pope 30-31: posición = diferenciación + importancia, focus groups son exploratorios no concluyentes.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<!-- BACK TO TOP -->
+<a href="#" class="back-top" title="Volver arriba">↑</a>
+
+<script>
+  // Progress bar
+  const bar = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrolled = (doc.scrollTop) / (doc.scrollHeight - doc.clientHeight);
+    bar.style.width = (scrolled * 100) + '%';
+  });
+</script>
+</body>
+</html>
